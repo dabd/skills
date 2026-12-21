@@ -1,5 +1,7 @@
 # Prompting from first principles
 
+This is an optional course for [Socratic Lab](../../socratic-lab/SKILL.md). To follow it, supply this file and the lesson materials when you start or resume the lab. The instructions and the six-case grader for lesson 3 are in this folder.
+
 Each lesson should leave behind a tested artefact and one principle the learner can explain. Use one realistic task at a time. Treat voice transcription slips generously. Ask for the learner's reasoning when an answer could be a guess. Avoid rehearsing the same example until it becomes a memory test.
 
 | Lesson | Practical work | Evidence to seek |

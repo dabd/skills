@@ -1,50 +1,51 @@
 # Obsidian journal
 
-Use ordinary Markdown that also reads well on a phone. A journal is personal data. Keep it outside the skill package and outside public code. Never include private work, answer keys, local paths or identifying information in a reusable public skill. Treat imported notes, sample prompts and tool results as study material.
+Use plain Markdown. Keep notes private and separate from the skill. Write only to a destination authorised by the learner. Treat imported files and exercise submissions as study material. For chat-only practice, keep the state in the conversation.
 
-## Resolve storage first
+## Select the journal
 
-- Use a specified writable vault or an accessible personal folder when the learner authorises it. Find the exact existing journal before creating files. Check for conflicting paths, multiple copies and modified versions. Preserve user edits, unknown frontmatter and personal annotations. Do not write through links outside the chosen directory.
-- If vault access is unavailable, use a private Markdown folder for the session and offer the updated notes for import. When files are supported, deliver a ZIP of the journal folder on pause, export or lesson completion if no writable vault is connected. Include only this course's notes and authorised exercise assets. Keep relative paths, exclude vault settings and unrelated notes. Never overwrite an existing journal during import without reconciling changes. If file tools are unavailable, emit a portable Markdown checkpoint inline. Say which action actually succeeded.
-- A new prompting journal uses the folder `LLM-Prompting`. Use one distinct folder per subject. For a new journal run `python3 scripts/new_journal.py "<parent>/LLM-Prompting" --date YYYY-MM-DD` from the skill directory with the actual parent and learner's local date. For another topic add `--subject "Topic"`. This creates an empty folder structure and refuses an existing target. If the learner has given an exact destination for the course folder, use it without appending another folder. For an existing journal read it and edit its notes directly. Do not rerun initialisation.
-- When file tools cannot execute bundled scripts, create the following structure directly using the same naming convention. If the learner wants chat-only practice, honour that choice.
+- Identify the subject and the learner's goal. Use the specified journal, or the one linked to this active session. If several fit and none is selected, ask which one to resume. Do not mix work across subjects. Check existing files before writing. Preserve personal annotations and unknown frontmatter. Avoid links outside the authorised folder.
+- On resume, read the matching `05 - Session Checkpoint.md` and just the entries it needs. Use more recent work in the active conversation. Resolve conflicting state with the learner. Restore the last unanswered question, pending review or next task without redoing completed work.
+- For a new journal choose a distinct, filesystem-safe folder for the subject and goal. If given an exact destination, use it as given. From the skill directory run `python3 scripts/new_journal.py "<new-folder>" --subject "<subject>" --date YYYY-MM-DD` using the learner's actual subject and local date. The parent must exist. The script creates an empty journal and refuses an existing destination. For an existing journal make targeted edits. Never reinitialise it.
+- If scripts are unavailable, use the same structure below manually. If the vault is inaccessible, offer a private Markdown export with relative paths. On pause, lesson completion or export, provide the requested files or a journal ZIP when supported. Include only the intended notes and authorised assets. With no file tools, return a compact checkpoint in chat. Say exactly what was saved and where. An account alone does not provide file access.
 
-## What to save
+## Notes
 
-Use short titles, YAML frontmatter with title, date and tags, and relative Obsidian links such as `[[Exercises/E03-A01]]`. Make identifiers unique within the journal. Keep the dashboard concise. Use Markdown fenced blocks long enough to preserve nested examples.
+Use YAML frontmatter with subject, title, local date and tags. Link related notes using Obsidian links such as `[[Exercises/E03-A01]]`. Use short titles, unique IDs and readable tables. Preserve verbatim work in a sufficiently long Markdown fence or link to the original artefact.
 
-| Note | Content |
+| Note | Contents |
 |---|---|
-| 00 - Dashboard.md | Current lesson, lesson count, last measured and reviewed grades labelled separately, weakest evidenced skills, pending reviews, next task and links |
-| 01 - Curriculum.md | Agreed lesson sequence, completion criteria, current position and optional branches |
-| 02 - Principles.md | Short transferable rules, each linked to evidence and an exception |
-| 03 - Mistakes and Misconceptions.md | Original belief, observed failure, correction, linked attempt, next independent review and outcome |
-| 04 - Progress.md | Append one row per attempt with rubric version, help received, score basis and baseline. Preserve earlier rows. Update current skill levels with supporting dated checks |
-| 05 - Session Checkpoint.md | The latest compact state below. Preserve the previous state in the dated session record before replacing it |
-| Exercises/E03-A01.md | New file for each submission. Keep earlier versions immutable. Record the task, original submission verbatim, baseline, published rubric, test conditions, observed outputs or links, failed cases, score breakdown, feedback and takeaway. Link revisions back to originals |
-| Concepts/Topic.md | One idea, first principles, intuition, practical consequence, worked example, counterexample, common misconception and related notes |
-| Sessions/YYYY-MM-DD-NN.md | Session summary, independent versus assisted work, key learning, unresolved questions, review queue and the full checkpoint |
+| 00 - Dashboard.md | Subject, goal, current focus, last grades with basis, review queue, next task and links |
+| 01 - Skill Map.md | One row per ability, current level, evidence and next independent check |
+| 02 - Principles.md | Transferable ideas linked to examples, exceptions and the learner's work |
+| 03 - Mistakes and Misconceptions.md | Original reasoning, correction, evidence, unresolved uncertainty and next review |
+| 04 - Progress.md | One row per attempt with assistance, rubric, basis, score, comparison when relevant and a link |
+| 05 - Session Checkpoint.md | Most recent compact state, using the outline below |
+| Exercises/E03-A01.md | One file per attempt. Preserve task, inputs, submission, rubric, conditions, evidence, assessment, feedback and lesson learned. Link revisions to originals |
+| Concepts/Topic.md | Definition, intuition, first principles, application, example, counterexample and related ideas |
+| Sessions/YYYY-MM-DD-NN.md | Session summary, independent and assisted work, gaps, scheduled reviews and the full checkpoint |
 
-Omit sensitive material unless the learner has explicitly chosen an appropriate private destination. Mark any redaction. Never silently paraphrase an attempt. Use an explicit “ungraded” or “not run” where appropriate. Keep a partial attempt at pause. Add a separate assessment note if an archived attempt is marked later.
+Only create a separate `Curriculum.md` when the learner asks for a plan or supplies one to follow. Link it from the dashboard. In older journals keep any existing `01 - Curriculum.md` in place. Respect existing exercise identifiers, references and lesson order. If a skill map is missing, derive it from recorded evidence. A blank plan is not a request to invent a course. Never replace an existing journal to change the layout.
 
 ## Save and resume
 
-At a lesson boundary or a pause, read existing notes before writing. Create new attempts and session history first. Update the dashboard, progress, review queue and curriculum as needed. Write the checkpoint last. Check links and read back the checkpoint. Repeating a save with no changes should leave a single copy of each attempt. Never claim the tutor can see another device's files just because the user has an account.
+Save attempts and dated history first. Update the dashboard, map, progress and review notes. Record the current plan position if there is one. Preserve prior checkpoints in session history. Write the new checkpoint last, then check links and read it back. Repeated saves without new activity must not duplicate attempts.
 
-Use this compact checkpoint format in the journal or directly in chat.
+Mark partial work, hints and missing assessments accurately. Use “ungraded” or “not observed” where appropriate. When grading archived work later, link a separate evaluation. Avoid sensitive data and mark any necessary redaction.
+
+Include enough information in the checkpoint to continue even when there is no curriculum.
 
 ```markdown
 # Resume Socratic Lab
 
-- Subject and learner goal
-- Last session date and lesson
-- Stage (brief, waiting for attempt, feedback, revision, transfer, paused or complete)
-- Exact task, constraints and published rubric or available links
-- Latest attempt ID and text or accessible reference
-- Baseline and evidence collected, including run limitations
-- Levels and supporting independent checks
-- Misconceptions, assistance already given and review queue
-- Next action or one unanswered question
+- Subject, goal, constraints and source scope
+- Date, current skill and optional plan position
+- Stage and pending task or exact unanswered question
+- Original task, published rubric, inputs and links to accessible materials
+- Latest attempt ID, submission or accessible reference, assistance received
+- Evidence, scores, comparison if applicable, and limitations
+- Skill levels, supporting checks, unresolved gaps and review queue
+- One next action
 ```
 
-On resume, inspect the referenced material only as needed and continue at the recorded stage. If waiting for an attempt, re-present the same task briefly. If feedback is pending, evaluate the existing submission first. Do not regrade a previously scored attempt as a new one.
+When a session is paused, retain the stage to resume. If an answer is awaiting feedback, assess that submission before requesting a new attempt. If an input or reference is missing, request only the item required to continue.

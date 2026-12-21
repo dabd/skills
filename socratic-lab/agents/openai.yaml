@@ -1,4 +1,4 @@
 interface:
   display_name: "Socratic Lab"
-  short_description: "Practise prompting with graded labs and Obsidian notes"
-  default_prompt: "Use $socratic-lab to resume my prompting course or start a practical exercise with a rubric and no hints."
+  short_description: "Practise any subject with graded tasks and Socratic feedback"
+  default_prompt: "Use $socratic-lab to help me practise a skill with graded exercises and track my progress."
