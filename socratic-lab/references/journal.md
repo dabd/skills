@@ -4,10 +4,12 @@ Use plain Markdown. Keep notes private and separate from the skill. Write only t
 
 ## Select the journal
 
+- Respect explicit local and chat-only requests. With GitHub connected, use the [private GitHub protocol](github.md) to resolve opt-in for the authenticated account on pause, save or resume. When enabled, make a single verified update and skip duplicate exports unless requested. A local draft alone is not a remote save. For the shared vault use links that include the subject folder to avoid collisions.
+
 - Identify the subject and the learner's goal. Use the specified journal, or the one linked to this active session. If several fit and none is selected, ask which one to resume. Do not mix work across subjects. Check existing files before writing. Preserve personal annotations and unknown frontmatter. Avoid links outside the authorised folder.
 - On resume, read the matching `05 - Session Checkpoint.md` and just the entries it needs. Use more recent work in the active conversation. Resolve conflicting state with the learner. Restore the last unanswered question, pending review or next task without redoing completed work.
 - For a new journal choose a distinct, filesystem-safe folder for the subject and goal. If given an exact destination, use it as given. From the skill directory run `python3 scripts/new_journal.py "<new-folder>" --subject "<subject>" --date YYYY-MM-DD` using the learner's actual subject and local date. The parent must exist. The script creates an empty journal and refuses an existing destination. For an existing journal make targeted edits. Never reinitialise it.
-- If scripts are unavailable, use the same structure below manually. If the vault is inaccessible, offer a private Markdown export with relative paths. On pause, lesson completion or export, provide the requested files or a journal ZIP when supported. Include only the intended notes and authorised assets. With no file tools, return a compact checkpoint in chat. Say exactly what was saved and where. An account alone does not provide file access.
+- If scripts are unavailable, use the same structure below manually. If neither an enabled remote journal nor a local vault is accessible, offer a private Markdown export with relative paths. On pause, lesson completion or export, provide the requested files or a journal ZIP when supported. Include only the intended notes and authorised assets. With no file tools, return a compact checkpoint in chat. Say exactly what was saved and where. An account alone does not provide file access.
 
 ## Notes
 

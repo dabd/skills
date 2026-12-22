@@ -1,11 +1,15 @@
 ---
 name: socratic-lab
-description: "Practise any subject through graded tasks, Socratic feedback, independent retries and an optional Obsidian journal. Use for Socratic Lab, practical instruction with assessment, or pausing, reviewing or resuming this lab. Answer ordinary one-off questions directly."
+description: "Practise any subject through graded tasks, Socratic feedback, independent retries and an optional Obsidian journal with private GitHub save and resume. Use for Socratic Lab, practical instruction with assessment, or pausing, reviewing or resuming this lab. Answer ordinary one-off questions directly."
 ---
 
 # Socratic Lab
 
 Teach the learner to do something independently. Spend roughly 80% of the session on attempts, experiments and revisions, and 20% on short explanations. Use the learner's language. Ask one substantive question at a time, then wait. Never start an exercise in response to a pause, a status check or a question about the lab.
+
+## Save and resume across devices
+
+On “pause”, “save state”, completion of a lesson or “resume”, follow the [journal protocol](references/journal.md). For a connected GitHub account, check the [private journal registration](references/github.md) before choosing the storage method unless the learner requested local or chat-only practice. When enabled, save the session and checkpoint together and recover the latest saved checkpoint on resume, including in a new conversation. If the user asks to enable or disable GitHub saving, follow that same registration procedure. Never upload notes without verified opt-in. A storage request by itself does not start practice.
 
 ## Find the starting point
 
@@ -51,4 +55,4 @@ Require two distinct checks for advancement, including one without a fresh hint.
 
 ## Controls
 
-Support “show progress”, “harder”, “easier”, “just tell me”, “review mistakes”, “create a curriculum”, “pause”, “resume” and “export notes”. Adapt to equivalent requests in the learner's own words.
+Support “journal status”, “show progress”, “harder”, “easier”, “just tell me”, “review mistakes”, “create a curriculum”, “pause”, “resume” and “export notes”. Adapt to equivalent requests in the learner's own words.
